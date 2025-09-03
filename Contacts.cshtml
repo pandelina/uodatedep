@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Contacts";
+}
+
+@model List<Contact>
+
+<div class="text-center">
+    <h1 class="display-4">Contacts</h1>
+    <br />
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>Email</th>
+                <th>PhoneNumber</th>
+                <th>Address</th>
+            </tr>
+
+            <div class="row my-3">
+                <div class="col-md-6 mx-auto text-end">
+                    <a asp-action="ExportToExcel" class="btn btn-success"> Eksporto në Excel
+                    </a>
+                </div>
+            </div>
+
+            <div class="row my-4">
+                <div class="col-md-6 mx-auto">
+                    <form class="d-flex align-items-center" method="get" asp-action="Contacts">
+                        <input name="searchString" class="form-control me-2" type="search" placeholder="Search by name..."
+                               aria-label="Search">
+
+                        <button class="btn btn-primary me-2" type="submit">
+                            Search
+                        </button>
+
+                        <a asp-action="Contacts" class="btn btn-secondary">
+                            Back to Full List
+                        </a>
+                    </form>
+                </div>
+        
+        
+        
+        </thead>
+        <tbody>
+            @{
+
+                foreach (var contact in Model)
+                {
+                    <tr>
+                        <td>@contact.Id</td>
+                        <td>@contact.FirstName</td>
+                        <td>@contact.LastName</td>
+                        <td>@contact.Email</td>
+                        <td>@contact.PhoneNumber</td>
+                        <td>@contact.Adress</td>
+
+                        <td>
+                            <a asp-action="CreateEditContacts" asp-route-id="@contact.Id">Edit</a>
+                            <a asp-action="DeleteContacts" asp-route-id="@contact.Id">Delete</a>
+
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
